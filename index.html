@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1b1230">
+  <title>Kink Contract</title>
+  <link rel="icon" href="app/icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="language.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1 class="brand"><img class="logo" src="app/icon.svg" alt="">Kink Contract</h1>
+    <div class="languages">
+      <!-- The app's ic_translate -->
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3,6h11M8.5,3v3M12,6c-1,4 -4,7.5 -8,9.5M5.5,9.5c1.2,2.3 3,4.2 5.2,5.5M12.5,21l4.25,-10l4.25,10M14,17.5h5.5"/></svg>
+      <select aria-label="Language / Idioma">
+        <option value="en">English</option>
+        <option value="es">Español</option>
+      </select>
+    </div>
+  </header>
+  <p class="en">Draft, sign and track private kink contracts with your partners. Set your limits for each kink, as Dom, as sub or both.</p>
+  <p class="es">Redacta, firma y sigue contratos kink privados con tus parejas. Fija tus límites para cada kink, como Dom, como sub o ambos.</p>
+  <div class="actions">
+    <a class="button primary" href="kink-contract.apk"><span class="en">Download for Android</span><span class="es">Descargar para Android</span></a>
+    <a class="button" href="app/"><span class="en">Open the web app</span><span class="es">Abrir la app web</span></a>
+  </div>
+  <small><span class="en">For adults. Android 9 or newer.</span><span class="es">Para personas adultas. Android 9 o posterior.</span> <span id="version"></span></small>
+
+  <div class="en">
+    <h2>Installing</h2>
+    <details>
+      <summary>Android app</summary>
+      <ol>
+        <li>Open the downloaded <code>kink-contract.apk</code>.</li>
+        <li>If Android asks, allow your browser or file manager to install unknown apps.</li>
+        <li>Tap Install. The app tells you when there’s a new version and updates itself if you agree; your data is kept.</li>
+      </ol>
+      <p class="checksum" hidden>SHA-256: <code></code></p>
+    </details>
+    <details>
+      <summary>Web app, for any device</summary>
+      <ol>
+        <li>Open the web app with the button above. It also works offline afterwards.</li>
+        <li>To install it, tap Install when your browser offers it. On iPhone or iPad, in Safari, tap Share, then Add to Home Screen.</li>
+      </ol>
+      <p>Each app and browser has its own data and signing key.</p>
+    </details>
+    <h2>Private by design</h2>
+    <p>No account and no server. Your profile and contracts stay on your device and go straight to the other person’s app, over a nearby connection or QR codes.</p>
+    <h2>Not a legal document</h2>
+    <p>A contract here records an agreement between adults who trust each other. It isn’t legally binding, and anyone can withdraw consent at any time.</p>
+  </div>
+  <div class="es">
+    <h2>Instalación</h2>
+    <details>
+      <summary>App para Android</summary>
+      <ol>
+        <li>Abre el archivo descargado, <code>kink-contract.apk</code>.</li>
+        <li>Si Android lo pide, permite que tu navegador o gestor de archivos instale apps desconocidas.</li>
+        <li>Toca Instalar. La app te avisa cuando hay una versión nueva y se actualiza si quieres; tus datos se conservan.</li>
+      </ol>
+      <p class="checksum" hidden>SHA-256: <code></code></p>
+    </details>
+    <details>
+      <summary>App web, para cualquier dispositivo</summary>
+      <ol>
+        <li>Abre la app web con el botón de arriba. Después también funciona sin conexión.</li>
+        <li>Para instalarla, toca Instalar cuando tu navegador lo ofrezca. En iPhone o iPad, en Safari, toca Compartir y luego Añadir a pantalla de inicio.</li>
+      </ol>
+      <p>Cada app y cada navegador tienen sus propios datos y su propia clave de firma.</p>
+    </details>
+    <h2>Privada por diseño</h2>
+    <p>Sin cuenta ni servidor. Tu perfil y tus contratos se quedan en tu dispositivo y van directos a la app de la otra persona, por conexión cercana o códigos QR.</p>
+    <h2>No es un documento legal</h2>
+    <p>Un contrato recoge aquí un acuerdo entre personas adultas que confían entre sí. No es legalmente vinculante, y cualquiera puede retirar su consentimiento en cualquier momento.</p>
+  </div>
+  <p id="feedback" hidden><a href="feedback/"><span class="en">Send feedback</span><span class="es">Enviar comentarios</span></a></p>
+</main>
+<script src="config.js"></script>
+<script>
+  if (window.FEEDBACK_URL) document.getElementById('feedback').hidden = false
+  fetch('latest.json').then(response => response.json())
+    .then(latest => {
+      document.getElementById('version').textContent = latest.versionName
+      for (const checksum of document.querySelectorAll('.checksum')) {
+        checksum.querySelector('code').textContent = latest.sha256
+        checksum.hidden = false
+      }
+    }).catch(() => {})
+</script>
+</body>
+</html>

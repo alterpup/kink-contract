@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1b1230">
+  <title>Kink Contract · Feedback</title>
+  <link rel="icon" href="../app/icon.svg">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../language.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <a class="brand" href="../"><img class="logo" src="../app/icon.svg" alt="">Kink Contract</a>
+    <div class="languages">
+      <!-- The app's ic_translate -->
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3,6h11M8.5,3v3M12,6c-1,4 -4,7.5 -8,9.5M5.5,9.5c1.2,2.3 3,4.2 5.2,5.5M12.5,21l4.25,-10l4.25,10M14,17.5h5.5"/></svg>
+      <select aria-label="Language / Idioma">
+        <option value="en">English</option>
+        <option value="es">Español</option>
+      </select>
+    </div>
+  </header>
+  <h1><span class="en">Feedback</span><span class="es">Comentarios</span></h1>
+  <p id="closed" class="soft"><span class="en">The feedback form is not available at the moment.</span><span class="es">El formulario de comentarios no está disponible en este momento.</span></p>
+  <form hidden>
+    <label><span class="en">Topic</span><span class="es">Tema</span>
+      <select name="topic">
+        <option value="bug">Problem / Problema</option>
+        <option value="suggestion">Idea</option>
+        <option value="translation">Translation / Traducción</option>
+        <option value="question">Question / Pregunta</option>
+        <option value="other">Other / Otro</option>
+      </select>
+    </label>
+    <label><span class="en">Title</span><span class="es">Título</span><input name="title" required maxlength="200"></label>
+    <label><span class="en">Message</span><span class="es">Mensaje</span><textarea name="message" rows="6" required></textarea></label>
+    <label><span class="en">Email (optional)</span><span class="es">Correo (opcional)</span><input name="email" type="email"></label>
+    <small><span class="en">Sends only this form and the app’s version. Never your profile or contracts.</span><span class="es">Solo se envía este formulario y la versión de la app. Nunca tu perfil ni tus contratos.</span></small>
+    <button class="button primary"><span class="en">Send</span><span class="es">Enviar</span></button>
+  </form>
+  <p id="result" role="status"></p>
+</main>
+<script src="../config.js"></script>
+<script>
+  const form = document.querySelector('form')
+  const result = document.getElementById('result')
+  // The apps add theirs to the link
+  const version = new URLSearchParams(location.search).get('version') ?? 'site'
+  const say = (english, spanish) => { result.textContent = document.documentElement.lang === 'es' ? spanish : english }
+  if (window.FEEDBACK_URL) {
+    form.hidden = false
+    document.getElementById('closed').hidden = true
+  }
+  form.addEventListener('submit', async event => {
+    event.preventDefault()
+    const send = form.querySelector('button')
+    send.disabled = true
+    try {
+      const response = await fetch(window.FEEDBACK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), version }),
+      })
+      if (response.ok) {
+        form.reset()
+        say('Thank you, it’s been sent.', 'Gracias, se ha enviado.')
+      } else if (response.status < 500) {
+        say('The feedback wasn’t accepted. Shorten the message and try again.', 'No se han aceptado los comentarios. Acorta el mensaje e inténtalo de nuevo.')
+      } else {
+        say('The feedback service isn’t working right now. Try again later.', 'El servicio de comentarios no funciona ahora mismo. Inténtalo más tarde.')
+      }
+    } catch {
+      say('No connection. Check your internet and try again.', 'Sin conexión. Revisa tu internet e inténtalo de nuevo.')
+    }
+    send.disabled = false
+  })
+</script>
+</body>
+</html>
